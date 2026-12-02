@@ -1,0 +1,15 @@
+# Patterns to ignore when building packages
+.DS_Store
+.git/
+.gitignore
+.helmignore
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.iml
+*.bak
+.env
+.env.local
+*.log

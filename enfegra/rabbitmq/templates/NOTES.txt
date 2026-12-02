@@ -1,0 +1,28 @@
+{{/*
+Copyright (c) 2026 Enfegra
+SPDX-License-Identifier: Apache-2.0
+*/}}
+1. Get the RabbitMQ credentials:
+
+   username: {{ .Values.auth.username }}
+   password=$(kubectl get secret --namespace {{ include "rabbitmq.namespace" . }} {{ include "rabbitmq.fullname" . }} -o jsonpath="{.data.rabbitmq-password}" | base64 -d)
+   echo "password: $password"
+
+2. Access the RabbitMQ Management UI (port {{ .Values.containerPorts.manager }}):
+
+   kubectl port-forward --namespace {{ include "rabbitmq.namespace" . }} svc/{{ include "rabbitmq.fullname" . }} {{ .Values.containerPorts.manager }}:{{ .Values.containerPorts.manager }}
+
+   Open http://127.0.0.1:{{ .Values.containerPorts.manager }} in your browser.
+
+3. Connect to RabbitMQ (AMQP port {{ .Values.containerPorts.amqp }}):
+
+   kubectl run rabbitmq-client -it --rm --image=rabbitmq:latest --command -- \
+     bash -c 'nc -zv {{ include "rabbitmq.fullname" . }}.{{ include "rabbitmq.namespace" . }}.svc.{{ .Values.clusterDomain }} {{ .Values.containerPorts.amqp }}'
+
+4. View logs:
+
+   kubectl logs --namespace {{ include "rabbitmq.namespace" . }} -f deployment/{{ include "rabbitmq.fullname" . }}-0
+
+5. Check cluster status:
+
+   kubectl exec --namespace {{ include "rabbitmq.namespace" . }} {{ include "rabbitmq.fullname" . }}-0 -- rabbitmqctl cluster_status
