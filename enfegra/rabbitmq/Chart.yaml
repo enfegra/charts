@@ -1,0 +1,16 @@
+apiVersion: v2
+type: application
+name: rabbitmq
+description: RabbitMQ is an open source general-purpose message broker that is designed for consistent, highly-available messaging scenarios (both synchronous and asynchronous).
+version: 0.1.0
+appVersion: 4.4.1
+home: https://www.enfegra.com
+sources:
+  - https://github.com/enfegra/charts
+maintainers:
+  - name: Enfegra
+    url: https://github.com/enfegra/charts
+keywords:
+  - rabbitmq
+  - message-queue
+  - amqp
